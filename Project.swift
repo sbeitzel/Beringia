@@ -261,7 +261,9 @@ let project = Project(
                     /usr/bin/make --always-make
                     """,
                     name: "Build Help (Run Script)",
-                    outputPaths: ["_site/nav.js"]
+                    outputPaths: ["$(SRCROOT)/MastonautHelp/_site/nav.js"],
+                    // It has no list of inputs, so Xcode would skip it once the output exists.
+                    basedOnDependencyAnalysis: false
                 ),
             ],
             settings: .settings(base: ["WRAPPER_EXTENSION": "help"], defaultSettings: defaultSettings)
