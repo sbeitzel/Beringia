@@ -71,8 +71,6 @@ userspecific.xcconfig
 /Derived/
 /Tuist/.build/
 
-CLAUDE.md
-
 # Release output and machine-specific release settings
 /dist/
 /release.config
