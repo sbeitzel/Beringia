@@ -57,17 +57,8 @@
                             <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
                         </textFieldCell>
                     </textField>
-                    <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Pi2-Cp-Wtn">
-                        <rect key="frame" x="38" y="10" width="92" height="22"/>
-                        <textFieldCell key="cell" controlSize="mini" lineBreakMode="clipping" alignment="center" title="Icon based on art by roundicons.com" id="qjk-Ib-dJ9">
-                            <font key="font" metaFont="miniSystem"/>
-                            <color key="textColor" name="secondaryLabelColor" catalog="System" colorSpace="catalog"/>
-                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
-                        </textFieldCell>
-                    </textField>
-                    <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="aKU-Xh-n5s">
-                        <rect key="frame" x="161" y="4" width="125" height="32"/>
-                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                    <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="aKU-Xh-n5s">
+                        <rect key="frame" x="161" y="5" width="117" height="32"/>
                         <buttonCell key="cell" type="push" title="Homepage" bezelStyle="rounded" alignment="center" lineBreakMode="truncatingTail" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="6xr-0o-9nF">
                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                             <font key="font" metaFont="system"/>
@@ -76,9 +67,8 @@
                             <action selector="openHomepage:" target="-2" id="pbQ-qo-V6e"/>
                         </connections>
                     </button>
-                    <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="FhO-7d-F1G">
-                        <rect key="frame" x="278" y="4" width="153" height="32"/>
-                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                    <button horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="FhO-7d-F1G">
+                        <rect key="frame" x="276" y="5" width="151" height="32"/>
                         <buttonCell key="cell" type="push" title="Acknowledgements" bezelStyle="rounded" alignment="center" lineBreakMode="truncatingTail" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="vDH-dR-0LH">
                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                             <font key="font" metaFont="system"/>
@@ -98,9 +88,12 @@
                     </textField>
                 </subviews>
                 <constraints>
-                    <constraint firstItem="Pi2-Cp-Wtn" firstAttribute="centerX" secondItem="Y3g-hc-919" secondAttribute="centerX" id="6mh-uX-lQ0"/>
                     <constraint firstItem="Y3g-hc-919" firstAttribute="leading" secondItem="se5-gp-TjO" secondAttribute="leading" constant="20" id="Fjl-7w-kg7"/>
-                    <constraint firstItem="Pi2-Cp-Wtn" firstAttribute="top" secondItem="Y3g-hc-919" secondAttribute="bottom" constant="8" id="fxd-lr-PhB"/>
+                    <constraint firstItem="aKU-Xh-n5s" firstAttribute="leading" secondItem="YT6-si-7jZ" secondAttribute="leading" id="aBt-Hp-Ld1"/>
+                    <constraint firstItem="FhO-7d-F1G" firstAttribute="leading" secondItem="aKU-Xh-n5s" secondAttribute="trailing" constant="12" id="aBt-Ak-Ld2"/>
+                    <constraint firstAttribute="trailing" secondItem="FhO-7d-F1G" secondAttribute="trailing" constant="20" id="aBt-Ak-Tr3"/>
+                    <constraint firstAttribute="bottom" secondItem="aKU-Xh-n5s" secondAttribute="bottom" constant="12" id="aBt-Hp-Bt4"/>
+                    <constraint firstItem="FhO-7d-F1G" firstAttribute="centerY" secondItem="aKU-Xh-n5s" secondAttribute="centerY" id="aBt-Ak-Cy5"/>
                     <constraint firstAttribute="bottom" secondItem="Y3g-hc-919" secondAttribute="bottom" constant="40" id="hNJ-RH-D93"/>
                     <constraint firstItem="YT6-si-7jZ" firstAttribute="leading" secondItem="Y3g-hc-919" secondAttribute="trailing" constant="20" id="pEg-3E-9cm"/>
                     <constraint firstItem="Mc0-fw-Wvb" firstAttribute="top" secondItem="YT6-si-7jZ" secondAttribute="bottom" constant="5" id="uKH-ZN-UiZ"/>
