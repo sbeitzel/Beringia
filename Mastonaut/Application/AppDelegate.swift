@@ -36,6 +36,7 @@ class AppDelegate: NSObject, NSApplicationDelegate
 	private(set) lazy var aboutWindowController = AboutWindowController()
 	private(set) lazy var attachmentWindowController = AttachmentWindowController()
 	private(set) lazy var notificationAgent = UserNotificationAgent()
+	private(set) lazy var softwareUpdater = SoftwareUpdater()
 	private(set) lazy var accountsService = AccountsService(context: managedObjectContext,
 	                                                        keychainController: keychain.keychainController)
 	private(set) lazy var instanceService = InstanceService(urlSessionConfiguration: URLSessionConfiguration.forClients,
@@ -120,6 +121,9 @@ class AppDelegate: NSObject, NSApplicationDelegate
 
 		Preferences.addObserver(self, forKeyPath: "appearance")
 		updateAppearance()
+
+		// Creating the updater starts its scheduled checks
+		_ = softwareUpdater
 
 		if accountsService.authorizedAccounts.isEmpty
 		{
@@ -585,6 +589,21 @@ extension AppDelegate: CacheDelegate
 	{}
 }
 
+// MARK: - Menu Validation
+
+extension AppDelegate: NSMenuItemValidation
+{
+	func validateMenuItem(_ menuItem: NSMenuItem) -> Bool
+	{
+		if menuItem.action == #selector(checkForUpdates(_:))
+		{
+			return softwareUpdater.canCheckForUpdates
+		}
+
+		return true
+	}
+}
+
 // MARK: - IBActions
 
 extension AppDelegate
@@ -626,6 +645,11 @@ extension AppDelegate
 		{
 			NSApp.activate(ignoringOtherApps: true)
 		}
+	}
+
+	@IBAction func checkForUpdates(_ sender: Any?)
+	{
+		softwareUpdater.checkForUpdates(sender)
 	}
 
 	@IBAction func openWebsite(_ sender: Any?)

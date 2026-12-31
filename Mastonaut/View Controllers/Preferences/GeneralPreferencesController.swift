@@ -38,7 +38,10 @@ class GeneralPreferencesController: NSViewController
 		super.viewDidLoad()
 		
 		let appearance = Preferences.appearance
-		let view = AppearancePreferencesView(appearance: appearance)
+		let updater = AppDelegate.shared.softwareUpdater
+		let view = AppearancePreferencesView(appearance: appearance,
+											 automaticallyChecksForUpdates: updater.automaticallyChecksForUpdates,
+											 setAutomaticallyChecksForUpdates: { updater.automaticallyChecksForUpdates = $0 })
 
 		AppKitSwiftUIIntegration.hostSwiftUIView(view, inView: appearancePreferencesView)
 

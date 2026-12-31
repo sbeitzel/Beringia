@@ -32,6 +32,9 @@ packages:
   Sdifft:
     url: https://github.com/wzxhahaha/Sdifft
     majorVersion: 2.0.0
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    exactVersion: 2.11.2
   Starscream:
     url: https://github.com/daltoniam/Starscream.git
     majorVersion: 3.1.0
@@ -92,6 +95,7 @@ targets:
         embed: false
       - package: FontPicker
       - package: Sdifft
+      - package: Sparkle
       - package: Starscream
       - package: SVGKit
       - target: CoreTootin

@@ -56,5 +56,15 @@
 	<string>MainMenu</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
+	<key>SUEnableInstallerLauncherService</key>
+	<true/>
+	<key>SUFeedURL</key>
+	<string>https://www.coprosperitysphere.com/dist/Beringia/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>qP0HFrtN7OyOP8HvXGOcHr/YfFCqtX7kbU0CJgg3H5o=</string>
+	<key>SURequireSignedFeed</key>
+	<true/>
+	<key>SUVerifyUpdateBeforeExtraction</key>
+	<true/>
 </dict>
 </plist>

@@ -32,6 +32,12 @@
                                     <action selector="orderFrontAboutPanel:" target="-1" id="Dph-qy-WQn"/>
                                 </connections>
                             </menuItem>
+                            <menuItem title="Check for Updates…" id="bRg-up-001">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="checkForUpdates:" target="-1" id="bRg-up-002"/>
+                                </connections>
+                            </menuItem>
                             <menuItem isSeparatorItem="YES" id="VOq-y0-SEH"/>
                             <menuItem title="Preferences…" keyEquivalent="," id="BOF-NM-1cW">
                                 <connections>
