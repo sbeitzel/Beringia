@@ -15,7 +15,7 @@ TAG="v$VERSION"
 
 echo "==> Testing"
 generate_project
-xcodebuild -workspace Mastonaut.xcworkspace -scheme Mastonaut -destination 'platform=macOS,arch=arm64' test > "$DIST/test.log" 2>&1 \
+xcodebuild -workspace Beringia.xcworkspace -scheme Beringia -destination 'platform=macOS,arch=arm64' test > "$DIST/test.log" 2>&1 \
   || die "tests failed; see $DIST/test.log"
 
 scripts/build-release.sh

@@ -16,7 +16,7 @@ settings=(MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD")
 
 echo "==> Building $APP_NAME $VERSION ($BUILD)"
 generate_project
-xcodebuild -workspace "$REPO_ROOT/Mastonaut.xcworkspace" -scheme "Mastonaut Release" -configuration Release \
+xcodebuild -workspace "$REPO_ROOT/Beringia.xcworkspace" -scheme "Beringia Release" -configuration Release \
   -destination "generic/platform=macOS" -derivedDataPath "$DIST/DerivedData" -archivePath "$ARCHIVE" \
   -allowProvisioningUpdates archive "${settings[@]}" > "$DIST/archive.log" 2>&1 \
   || { grep -E 'error:' "$DIST/archive.log" | sort -u | head -20 >&2; die "archive failed; see $DIST/archive.log"; }

@@ -1,7 +1,7 @@
 import ProjectDescription
 
-// The product is Beringia, but the project, targets and Swift module keep the name Mastonaut:
-// XIBs and tests refer to the module, and Info.plist builds the help book's name from PROJECT_NAME.
+// The project, app target and schemes are called Beringia, but the app's Swift module and the
+// supporting targets keep the name Mastonaut: XIBs and tests refer to the module by name.
 
 /// scripts/bump-version.sh and scripts/lib.sh find these two lines by name; keep their format.
 /// Sparkle compares the build number, so it must go up with every release.
@@ -28,7 +28,7 @@ let defaultSettings: DefaultSettings = .recommended(excluding: [
 ])
 
 let project = Project(
-    name: "Mastonaut",
+    name: "Beringia",
     options: .options(
         automaticSchemesOptions: .disabled,
         // Resources are looked up with Bundle(for:), so none of Tuist's generated code is needed.
@@ -49,10 +49,9 @@ let project = Project(
     ),
     targets: [
         .target(
-            name: "Mastonaut",
+            name: "Beringia",
             destinations: .macOS,
             product: .app,
-            productName: "Beringia",
             bundleId: bundleId("mac"),
             deploymentTargets: deploymentTargets,
             infoPlist: .file(path: "Mastonaut/Supporting Files/Info.plist"),
@@ -158,7 +157,7 @@ let project = Project(
             resources: ["MastonautTests/Resources/**"],
             dependencies: [
                 .target(name: "CoreTootin"),
-                .target(name: "Mastonaut"),
+                .target(name: "Beringia"),
             ]
         ),
         .target(
@@ -281,20 +280,20 @@ let project = Project(
     ],
     schemes: [
         .scheme(
-            name: "Mastonaut",
-            buildAction: .buildAction(targets: ["Mastonaut"]),
+            name: "Beringia",
+            buildAction: .buildAction(targets: ["Beringia"]),
             testAction: .targets(["MastonautTests"], configuration: "Debug"),
-            runAction: .runAction(configuration: "Debug", executable: "Mastonaut"),
+            runAction: .runAction(configuration: "Debug", executable: "Beringia"),
             archiveAction: .archiveAction(configuration: "Release"),
-            profileAction: .profileAction(configuration: "Debug", executable: "Mastonaut"),
+            profileAction: .profileAction(configuration: "Debug", executable: "Beringia"),
             analyzeAction: .analyzeAction(configuration: "Release")
         ),
         .scheme(
-            name: "Mastonaut Release",
-            buildAction: .buildAction(targets: ["Mastonaut"]),
-            runAction: .runAction(configuration: "Release", executable: "Mastonaut"),
+            name: "Beringia Release",
+            buildAction: .buildAction(targets: ["Beringia"]),
+            runAction: .runAction(configuration: "Release", executable: "Beringia"),
             archiveAction: .archiveAction(configuration: "Release"),
-            profileAction: .profileAction(configuration: "Release", executable: "Mastonaut"),
+            profileAction: .profileAction(configuration: "Release", executable: "Beringia"),
             analyzeAction: .analyzeAction(configuration: "Release")
         ),
     ]

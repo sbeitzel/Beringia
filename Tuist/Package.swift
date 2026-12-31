@@ -18,7 +18,7 @@ import PackageDescription
 #endif
 
 let package = Package(
-    name: "Mastonaut",
+    name: "Beringia",
     dependencies: [
         .package(url: "https://github.com/chrisaljoudi/swift-log-oslog.git", revision: "1b2cb12c3ec2cdc171e1673a488dec1d40a69158"),
         .package(url: "https://github.com/apple/swift-log.git", from: "1.0.0"),

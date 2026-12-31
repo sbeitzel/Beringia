@@ -27,8 +27,8 @@ These are instructions for if you want to tinker with the code.
 
 You need Xcode 27 or newer. Clone with `git clone --recurse-submodules`.
 
-The app is called Beringia, but the project, main target and Swift module are
-still named Mastonaut.
+The app, project and main target are called Beringia, but the Swift module,
+source folders and some supporting targets are still named Mastonaut.
 
 ### Setup
 
@@ -45,7 +45,7 @@ your Apple ID.
 looks something like `74J34U3R6X`).
 
 - In the repo root, run `tuist install` to fetch the packages, then
-`tuist generate`, which opens `Mastonaut.xcworkspace` in Xcode.
+`tuist generate`, which opens `Beringia.xcworkspace` in Xcode.
 
 - **Do not check in your changes to `userspecific.xcconfig`!**
 
@@ -87,17 +87,18 @@ you don't have a lurking change in your checkout.
 
 ### Project Structure
 
-The project you'll be working with is `Mastonaut.xcworkspace`. Keep in
+The project you'll be working with is `Beringia.xcworkspace`. Keep in
 mind this is effectively read-only: to preserve changes (other than, say,
 adding files, which works through wildcards), you need to edit the
 `Project.swift` instead, or `Tuist/Package.swift` for packages, and run
 `tuist generate` again.
 
-The main application is **Mastonaut**.
+The main application is **Beringia**. Its sources are in `Mastonaut/`, and its
+Swift module is still called `Mastonaut`.
 
 **QuickToot** is a macOS app extension, specifically for sharing.
 
-QuickToot and Mastonaut use **CoreTootin** as a common library. GUI code that's
+QuickToot and Beringia use **CoreTootin** as a common library. GUI code that's
 required by both belongs here.
 
 The underlying API client is largely implemented in (a custom fork of)

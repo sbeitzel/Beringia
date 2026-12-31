@@ -29,7 +29,7 @@ UPDATES_DIR="${UPDATES_DIR:-}"; UPDATES_DIR="${UPDATES_DIR/#\~/$HOME}"
 
 project_setting() { sed -n "s/^    \"$1\": \"\(.*\)\",\$/\1/p" "$REPO_ROOT/Project.swift" | head -1; }
 
-# Resolves the packages and generates Mastonaut.xcworkspace.
+# Resolves the packages and generates Beringia.xcworkspace.
 generate_project() {
   command -v tuist >/dev/null || die "tuist not found (run 'mise install')"
   mkdir -p "$DIST"

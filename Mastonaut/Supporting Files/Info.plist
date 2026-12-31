@@ -7,9 +7,9 @@
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleHelpBookFolder</key>
-	<string>$(PROJECT_NAME)Help.help</string>
+	<string>MastonautHelp.help</string>
 	<key>CFBundleHelpBookName</key>
-	<string>$(MASTONAUT_BUNDLE_ID_BASE).$(PROJECT_NAME:rfc1034identifier)Help</string>
+	<string>$(MASTONAUT_BUNDLE_ID_BASE).MastonautHelp</string>
 	<key>CFBundleIdentifier</key>
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleInfoDictionaryVersion</key>
