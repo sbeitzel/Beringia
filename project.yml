@@ -27,10 +27,10 @@ fileGroups:
 packages:
   LoggingOSLog:
     url: https://github.com/chrisaljoudi/swift-log-oslog.git
-    branch: master
+    revision: 1b2cb12c3ec2cdc171e1673a488dec1d40a69158
   FontPicker:
-    url: https://github.com/chucker/FontPicker.git
-    branch: main
+    url: https://github.com/sbeitzel/FontPicker.git
+    revision: c3d15a549a9436b406466cfa552540db95888ffe
   Sdifft:
     url: https://github.com/wzxhahaha/Sdifft
     majorVersion: 2.0.0
