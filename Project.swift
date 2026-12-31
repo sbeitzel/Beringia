@@ -109,6 +109,9 @@ let project = Project(
                     "ASSETCATALOG_COMPILER_APPICON_NAME": "Beringia",
                     "ENABLE_HARDENED_RUNTIME": "YES",
                     "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.social-networking",
+                    // SVGKit is a static library with Objective-C categories. Without this the linker
+                    // drops them, and calling one raises "unrecognized selector".
+                    "OTHER_LDFLAGS": ["$(inherited)", "-ObjC"],
                     "PRODUCT_MODULE_NAME": "Mastonaut",
                     "SPARKLE_FEED_URL": "https://www.coprosperitysphere.com/dist/Beringia/appcast.xml",
                     "SPARKLE_PUBLIC_KEY": "qP0HFrtN7OyOP8HvXGOcHr/YfFCqtX7kbU0CJgg3H5o=",
