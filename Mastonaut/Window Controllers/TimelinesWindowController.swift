@@ -219,6 +219,20 @@ class TimelinesWindowController: NSWindowController, UserPopUpButtonDisplaying, 
         appendColumnIfFitting(model: ColumnMode.timeline)
     }
 
+    /// AppKit skips `restoreState(with:)` if the saved window has no state for this controller, for example
+    /// because an earlier launch failed halfway. That leaves a blank window, which would be saved and restored
+    /// the same way every time.
+    func setUpIfNotRestored() {
+        guard timelinesViewController.columnViewControllers.isEmpty else { return }
+
+        if currentAccount == nil {
+            prepareAsEmptyWindow()
+        }
+        else {
+            appendColumnIfFitting(model: ColumnMode.timeline)
+        }
+    }
+
     override func encodeRestorableState(with coder: NSCoder) {
         let columnModels = timelinesViewController.columnViewControllers.compactMap { $0.modelRepresentation }
         let encodedColumnModels = columnModels.map { $0.rawValue }.joined(separator: ";")
@@ -240,7 +254,7 @@ class TimelinesWindowController: NSWindowController, UserPopUpButtonDisplaying, 
     }
 
     override func restoreState(with coder: NSCoder) {
-        if let uuid: UUID = coder.decodeObject(forKey: CodingKeys.currentUser),
+        if let uuid = coder.decodeObject(of: NSUUID.self, forKey: CodingKeys.currentUser) as UUID?,
            let account = accountsService.account(with: uuid)
         {
             currentAccount = account
@@ -249,7 +263,7 @@ class TimelinesWindowController: NSWindowController, UserPopUpButtonDisplaying, 
             currentAccount = nil
         }
 
-        if let encodedColumnModels: String = coder.decodeObject(forKey: CodingKeys.columns) {
+        if let encodedColumnModels = coder.decodeObject(of: NSString.self, forKey: CodingKeys.columns) as String? {
             let columnModels = encodedColumnModels.split(separator: ";")
                 .compactMap { ColumnMode(rawValue: String($0)) }
 
@@ -258,7 +272,8 @@ class TimelinesWindowController: NSWindowController, UserPopUpButtonDisplaying, 
             }
         }
 
-        if let frameStack: [NSValue] = coder.decodeObject(forKey: CodingKeys.preservedWindowFrameStack) {
+        if let frameStack = coder.decodeArrayOfObjects(ofClass: NSValue.self,
+                                                       forKey: CodingKeys.preservedWindowFrameStack.rawValue) {
             preservedWindowFrameStack = Stack(frameStack.compactMap { $0.rectValue })
         }
         else {
@@ -274,7 +289,7 @@ class TimelinesWindowController: NSWindowController, UserPopUpButtonDisplaying, 
         // Since we know the type in advance, we use a separate archiver for the navigation stack which skips
         // the class name level and encodes only the internals.
         //		if let stack: NavigationStack<SidebarMode> = coder.decodeObject(forKey: CodingKeys.sidebarNavigationStack)
-        if let stackEncodedData: Data = coder.decodeObject(forKey: CodingKeys.sidebarNavigationStack) {
+        if let stackEncodedData = coder.decodeObject(of: NSData.self, forKey: CodingKeys.sidebarNavigationStack) as Data? {
             let decoder = NSKeyedUnarchiver(forReadingWith: stackEncodedData)
             if let stack = NavigationStack<SidebarMode>(coder: decoder) {
                 timelinesSplitViewController.preserveSplitViewSizeForNextSidebarInstall = true

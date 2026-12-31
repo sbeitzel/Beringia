@@ -149,6 +149,8 @@ class AppDelegate: NSObject, NSApplicationDelegate
 			makeNewTimelinesWindow(forDecoder: false)
 		}
 
+		timelineWindowControllers.forEach { $0.setUpIfNotRestored() }
+
 		if let userInfoDict = notification.userInfo,
 		   let userNotification = userInfoDict[NSApplication.launchUserNotificationUserInfoKey] as? NSUserNotification,
 		   let payload = userNotification.payload

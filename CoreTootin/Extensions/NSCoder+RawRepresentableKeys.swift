@@ -30,4 +30,11 @@ public extension NSCoder
 	{
 		return decodeObject(forKey: key.rawValue) as? O
 	}
+
+	/// Window restoration uses secure coding, which only decodes objects of classes that are asked for by name.
+	func decodeObject<T: RawRepresentable, O: NSObject & NSCoding>(of type: O.Type, forKey key: T) -> O?
+		where T.RawValue == String
+	{
+		return decodeObject(of: type, forKey: key.rawValue)
+	}
 }
