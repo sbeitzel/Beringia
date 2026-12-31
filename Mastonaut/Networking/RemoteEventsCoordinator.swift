@@ -18,7 +18,6 @@
 //
 
 import Foundation
-import Starscream
 
 protocol ReceiverRef
 {
@@ -181,7 +180,7 @@ extension RemoteEventsCoordinator: RemoteEventsListenerDelegate
 			return
 		}
 
-		if let webSocketError = error as? WSError, webSocketError.code == 404
+		if case .handshakeRejected(statusCode: 404) = error as? StreamingSocket.SocketError
 		{
 			// Not found. Means the instance doesn't support streaming.
 			return

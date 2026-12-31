@@ -20,75 +20,108 @@
 import CoreTootin
 import Foundation
 import MastodonKit
-import Starscream
+import os
 
+/// Its methods can be called from any queue. The work, and all calls to the delegate, happen on the main queue.
 class RemoteEventsListener: NSObject
 {
+	struct Timing
+	{
+		var connectTimeout: TimeInterval = 15
+
+		/// How long a connection may be quiet before it is checked with a ping.
+		var watchdogInterval: TimeInterval = 60
+		var pongTimeout: TimeInterval = 5
+
+		var initialReconnectDelay: TimeInterval = 0.5
+		var maximumReconnectDelay: TimeInterval = 15
+	}
+
 	private let socketUrl: URL
 	private let accessToken: String
+	private let timing: Timing
 	private var lastResolvedURL: URL?
 
-	private var socket: WebSocket?
+	private var socket: StreamingSocket?
 
 	private var isReconnecting: Bool = false
-	private var reconnectDelay: TimeInterval = 0.5
-	private var reconnectTimer: Timer?
+	private var reconnectDelay: TimeInterval
+	private var pendingReconnect: DispatchWorkItem?
+	private var pendingWatchdog: DispatchWorkItem?
 
 	weak var delegate: RemoteEventsListenerDelegate?
 
+	/// The coordinator reads this from its own queue.
+	private let connectionState = OSAllocatedUnfairLock(initialState: false)
+
 	var isSocketConnected: Bool
 	{
-		return socket?.isConnected == true
+		return connectionState.withLock { $0 }
 	}
 
-	init(baseUrl: URL, accessToken: String, delegate: RemoteEventsListenerDelegate? = nil)
+	init(baseUrl: URL, accessToken: String, timing: Timing = Timing(), delegate: RemoteEventsListenerDelegate? = nil)
 	{
 		self.socketUrl = baseUrl.appendingPathComponent("/api/v1/streaming")
 		self.accessToken = accessToken
+		self.timing = timing
+		self.reconnectDelay = timing.initialReconnectDelay
 		self.delegate = delegate
 		super.init()
 	}
 
 	deinit
 	{
-		socket?.disconnect()
-
-		RemoteEventsListener.cancelPreviousPerformRequests(withTarget: self,
-		                                                   selector: #selector(watchdogBarked),
-		                                                   object: nil)
-
-		RemoteEventsListener.cancelPreviousPerformRequests(withTarget: self,
-		                                                   selector: #selector(releaseWatchdog),
-		                                                   object: nil)
+		pendingReconnect?.cancel()
+		pendingWatchdog?.cancel()
 	}
 
 	func set(stream: Stream)
 	{
 		var components = URLComponents(url: socketUrl, resolvingAgainstBaseURL: false)!
 		components.queryItems = stream.makeQueryItems(accessToken: accessToken)
-		set(resolvedSocketURL: components.url!)
+		let url = components.url!
+
+		DispatchQueue.main.async
+		{
+			self.set(resolvedSocketURL: url)
+		}
 	}
 
 	private func set(resolvedSocketURL: URL)
 	{
-		let socket = WebSocket(url: resolvedSocketURL)
-		socket.delegate = self
-		socket.pongDelegate = self
-
-		self.socket?.disconnect(forceTimeout: 0, closeCode: CloseCode.noStatusReceived.rawValue)
-		self.socket = socket
+		closeSocket()
 		lastResolvedURL = resolvedSocketURL
 
+		// The old socket reports nothing once it's closed, so events are always from the current one.
+		let socket = StreamingSocket(url: resolvedSocketURL, connectTimeout: timing.connectTimeout)
+		{
+			[weak self] event in self?.handle(event)
+		}
+
+		self.socket = socket
 		socket.connect()
+	}
+
+	private func closeSocket()
+	{
+		pendingWatchdog?.cancel()
+		connectionState.withLock { $0 = false }
+		socket?.disconnect()
+		socket = nil
 	}
 
 	func disconnect()
 	{
-		socket?.disconnect()
-		resetReconnectState()
+		DispatchQueue.main.async
+		{
+			self.pendingReconnect?.cancel()
+			self.pendingReconnect = nil
+			self.closeSocket()
+			self.resetReconnectState()
+		}
 	}
 
-	/// This method is idempotent.
+	/// This method is idempotent. It does nothing if the socket is connected.
 	func reconnect()
 	{
 		DispatchQueue.main.async
@@ -100,7 +133,7 @@ class RemoteEventsListener: NSObject
 
 	private func performReconnect()
 	{
-		guard let url = lastResolvedURL, !isReconnecting
+		guard let url = lastResolvedURL, !isReconnecting, !isSocketConnected
 		else
 		{
 			return
@@ -108,50 +141,58 @@ class RemoteEventsListener: NSObject
 
 		isReconnecting = true
 
-		DispatchQueue.main.asyncAfter(deadline: .now() + reconnectDelay)
+		let reconnect = DispatchWorkItem
 		{
+			[weak self] in
+
+			guard let self else { return }
+
+			self.pendingReconnect = nil
 			self.set(resolvedSocketURL: url)
 			self.debugLog("Reconnecting")
 		}
+
+		pendingReconnect = reconnect
+		DispatchQueue.main.asyncAfter(deadline: .now() + reconnectDelay, execute: reconnect)
 	}
 
 	private func resetReconnectState()
 	{
 		isReconnecting = false
-		reconnectDelay = 0.5
+		reconnectDelay = timing.initialReconnectDelay
 	}
 
 	private func resetWatchdog()
 	{
-		RemoteEventsListener.cancelPreviousPerformRequests(withTarget: self,
-		                                                   selector: #selector(watchdogBarked),
-		                                                   object: nil)
-
-		RemoteEventsListener.cancelPreviousPerformRequests(withTarget: self,
-		                                                   selector: #selector(releaseWatchdog),
-		                                                   object: nil)
-
-		perform(#selector(releaseWatchdog), with: nil, afterDelay: 60)
+		scheduleWatchdog(after: timing.watchdogInterval) { $0.releaseWatchdog() }
 		debugLog("Watchdog was reset")
 	}
 
-	@objc
 	private func releaseWatchdog()
 	{
-		RemoteEventsListener.cancelPreviousPerformRequests(withTarget: self,
-		                                                   selector: #selector(watchdogBarked),
-		                                                   object: nil)
-
-		perform(#selector(watchdogBarked), with: nil, afterDelay: 5)
-		socket?.write(ping: Data("ping".utf8))
+		scheduleWatchdog(after: timing.pongTimeout) { $0.watchdogBarked() }
+		socket?.sendPing()
 		debugLog("Watchdog was released!")
 	}
 
-	@objc
 	private func watchdogBarked()
 	{
-		socket?.disconnect(forceTimeout: 0, closeCode: CloseCode.noStatusReceived.rawValue)
 		debugLog("Watchdog barked!!!")
+		closeSocket()
+		socketDidDisconnect(error: nil)
+	}
+
+	private func scheduleWatchdog(after delay: TimeInterval, action: @escaping (RemoteEventsListener) -> Void)
+	{
+		pendingWatchdog?.cancel()
+
+		let watchdog = DispatchWorkItem
+		{
+			[weak self] in self.map(action)
+		}
+
+		pendingWatchdog = watchdog
+		DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: watchdog)
 	}
 
 	private func debugLog(_ message: String)
@@ -223,47 +264,56 @@ protocol RemoteEventsListenerDelegate: AnyObject
 	func remoteEventsListener(_ remoteEventsListener: RemoteEventsListener, parserProducedError: Error)
 }
 
-extension RemoteEventsListener: WebSocketDelegate, WebSocketPongDelegate
+private extension RemoteEventsListener
 {
-	func websocketDidConnect(socket: WebSocketClient)
+	func handle(_ event: StreamingSocket.Event)
 	{
-		debugLog("WebSocket connected!")
-		delegate?.remoteEventsListenerDidConnect(self)
+		switch event
+		{
+		case .connected:
+			socketDidConnect()
 
-		resetReconnectState()
-		resetWatchdog()
+		case .message(let data):
+			parseMastodonEvent(with: data)
+			resetReconnectState()
+			resetWatchdog()
+
+		case .pong:
+			resetWatchdog()
+
+		case .disconnected(let error):
+			closeSocket()
+			socketDidDisconnect(error: error)
+		}
 	}
 
-	func websocketDidDisconnect(socket: WebSocketClient, error: Error?)
+	func socketDidConnect()
+	{
+		debugLog("WebSocket connected!")
+
+		// A reconnect may have been requested while this socket was still connecting.
+		pendingReconnect?.cancel()
+		pendingReconnect = nil
+
+		connectionState.withLock { $0 = true }
+		resetReconnectState()
+		resetWatchdog()
+
+		delegate?.remoteEventsListenerDidConnect(self)
+	}
+
+	func socketDidDisconnect(error: Error?)
 	{
 		debugLog("WebSocket disconnected!")
 
-		isReconnecting = false
-		reconnectDelay = min(reconnectDelay * 2, 15)
+		// If a reconnect is already scheduled, it stays in charge.
+		isReconnecting = pendingReconnect != nil
+		reconnectDelay = min(reconnectDelay * 2, timing.maximumReconnectDelay)
 
 		delegate?.remoteEventsListenerDidDisconnect(self, error: error)
 	}
 
-	func websocketDidReceiveMessage(socket: WebSocketClient, text: String)
-	{
-		parseMastodonEvent(with: Data(text.utf8))
-		resetReconnectState()
-		resetWatchdog()
-	}
-
-	func websocketDidReceiveData(socket: WebSocketClient, data: Data)
-	{
-		parseMastodonEvent(with: data)
-		resetReconnectState()
-		resetWatchdog()
-	}
-
-	func websocketDidReceivePong(socket: WebSocketClient, data: Data?)
-	{
-		resetWatchdog()
-	}
-
-	private func parseMastodonEvent(with data: Data)
+	func parseMastodonEvent(with data: Data)
 	{
 		guard data.isEmpty == false
 		else
