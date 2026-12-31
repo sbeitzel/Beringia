@@ -100,7 +100,6 @@ let project = Project(
                 .external(name: "LoggingOSLog"),
                 .external(name: "Sdifft"),
                 .external(name: "Sparkle"),
-                .external(name: "Starscream"),
                 .external(name: "SVGKit"),
                 .sdk(name: "AVKit", type: .framework),
             ],
