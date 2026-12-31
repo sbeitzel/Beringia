@@ -32,7 +32,8 @@ xcodebuild -workspace Beringia.xcworkspace -scheme Beringia test -only-testing:M
 xcodebuild -workspace Beringia.xcworkspace -scheme Beringia test -only-testing:MastonautTests/NavigationStackTests/testBasicSetup
 ```
 
-- Tests (XCTest) are hosted in the real app, which launches and opens the developer's Core Data store in the app group container. They need code signing: with `CODE_SIGNING_ALLOWED=NO` the build succeeds but the test host crashes in `Persistence.swift` because the sandbox denies access to the store.
+- `StreamingTests` runs without the app and compiles the files it tests directly (listed in `Project.swift`), because the app's sandbox doesn't allow its local WebSocket server.
+- `MastonautTests` (XCTest) is hosted in the real app, which launches and opens the developer's Core Data store in the app group container. It needs code signing: with `CODE_SIGNING_ALLOWED=NO` the build succeeds but the test host crashes in `Persistence.swift` because the sandbox denies access to the store.
 - Building the app also builds `MastonautHelp`, whose script needs `jekyll`, `htmlproofer`, and chruby with ruby-3.1.3 from Homebrew. A failure there is a tooling problem, not a Swift one.
 - `CoreTootin/Supporting Files/BuildConfig.generated.swift` is written by a build script from the xcconfig values. Don't edit it.
 
@@ -73,7 +74,7 @@ To preview help pages, activate that Ruby and run `jekyll serve --livereload` in
 
 ### Streaming
 
-List controllers register as `RemoteEventsReceiver`s with the `RemoteEventsCoordinator.shared` singleton. It keeps one websocket `RemoteEventsListener` (Starscream) per base URL, token, and stream, and shares it among all receivers of that stream.
+List controllers register as `RemoteEventsReceiver`s with the `RemoteEventsCoordinator.shared` singleton. It keeps one `RemoteEventsListener` per base URL, token, and stream, and shares it among all receivers of that stream. The listener handles the watchdog and reconnect delays; each connection is a `StreamingSocket`, which wraps `URLSessionWebSocketTask`.
 
 ## Conventions
 

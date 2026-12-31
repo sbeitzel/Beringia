@@ -163,6 +163,26 @@ let project = Project(
                 .target(name: "Beringia"),
             ]
         ),
+        // Runs without the app, whose sandbox doesn't allow the local server that these tests need.
+        .target(
+            name: "StreamingTests",
+            destinations: .macOS,
+            product: .unitTests,
+            bundleId: bundleId("streamingtests"),
+            deploymentTargets: deploymentTargets,
+            infoPlist: .default,
+            sources: [
+                "StreamingTests/**",
+                "Mastonaut/Extensions/AnyObject+Helpers.swift",
+                "Mastonaut/Networking/RemoteEventsCoordinator.swift",
+                "Mastonaut/Networking/RemoteEventsListener.swift",
+                "Mastonaut/Networking/StreamingSocket.swift",
+            ],
+            dependencies: [
+                .target(name: "CoreTootin"),
+                .target(name: "MastodonKit"),
+            ]
+        ),
         .target(
             name: "CoreTootin",
             destinations: .macOS,
@@ -285,7 +305,7 @@ let project = Project(
         .scheme(
             name: "Beringia",
             buildAction: .buildAction(targets: ["Beringia"]),
-            testAction: .targets(["MastonautTests"], configuration: "Debug"),
+            testAction: .targets(["MastonautTests", "StreamingTests"], configuration: "Debug"),
             runAction: .runAction(configuration: "Debug", executable: "Beringia"),
             archiveAction: .archiveAction(configuration: "Release"),
             profileAction: .profileAction(configuration: "Debug", executable: "Beringia"),
