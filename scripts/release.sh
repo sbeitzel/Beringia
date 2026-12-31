@@ -25,3 +25,8 @@ xcodebuild -project Mastonaut.xcodeproj -scheme Mastonaut -destination 'platform
 scripts/build-release.sh
 scripts/create-dmg.sh
 scripts/make-appcast.sh
+
+cat <<EOF
+==> On the website's Beringia page, set the download link to /dist/Beringia/$APP_NAME-$VERSION.dmg
+    and the source link to https://github.com/sbeitzel/Beringia/tree/$TAG, then rebuild the site and upload both.
+EOF
