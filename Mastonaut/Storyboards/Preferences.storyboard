@@ -111,7 +111,7 @@
                                                             </button>
                                                             <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="zyO-g9-M3W">
                                                                 <rect key="frame" x="-2" y="1" width="382" height="28"/>
-                                                                <textFieldCell key="cell" title="This preference does not apply when Mastonaut is running in full-screen mode." id="Na1-v9-jcZ">
+                                                                <textFieldCell key="cell" title="This preference does not apply when Beringia is running in full-screen mode." id="Na1-v9-jcZ">
                                                                     <font key="font" metaFont="message" size="11"/>
                                                                     <color key="textColor" name="secondaryLabelColor" catalog="System" colorSpace="catalog"/>
                                                                     <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
@@ -734,7 +734,7 @@ Swipe a status left to favorite or bookmark it.</string>
                                                         <rect key="frame" x="-2" y="0.0" width="382" height="70"/>
                                                         <textFieldCell key="cell" id="zMe-5l-x3I">
                                                             <font key="font" metaFont="message" size="11"/>
-                                                            <string key="title">Mastodon instances will not render instance emojis when they are placed next to each other; a blank space is needed between them. If you enable this option, Mastonaut will automatically place Zero-Width-Joiner characters between adjacent instance emoji to make sure they render properly in all clients.</string>
+                                                            <string key="title">Mastodon instances will not render instance emojis when they are placed next to each other; a blank space is needed between them. If you enable this option, Beringia will automatically place Zero-Width-Joiner characters between adjacent instance emoji to make sure they render properly in all clients.</string>
                                                             <color key="textColor" name="secondaryLabelColor" catalog="System" colorSpace="catalog"/>
                                                             <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
                                                         </textFieldCell>
@@ -1799,7 +1799,7 @@ Swipe a status left to favorite or bookmark it.</string>
                             </box>
                             <textField focusRingType="none" horizontalHuggingPriority="255" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="81J-7V-bx2">
                                 <rect key="frame" x="40" y="12" width="618" height="32"/>
-                                <textFieldCell key="cell" title="Mastonaut does not support offline notification delivery. You will only receive notifications while Mastonaut is running." id="3zC-JY-08E">
+                                <textFieldCell key="cell" title="Beringia does not support offline notification delivery. You will only receive notifications while Beringia is running." id="3zC-JY-08E">
                                     <font key="font" metaFont="system"/>
                                     <color key="textColor" name="secondaryLabelColor" catalog="System" colorSpace="catalog"/>
                                     <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>

@@ -6,6 +6,6 @@
 
 DEVELOPMENT_TEAM = xxxxxxxxxx
 
-MASTONAUT_BUNDLE_ID_BASE = app.mastonaut
+MASTONAUT_BUNDLE_ID_BASE = com.example.beringia
 
 CODE_SIGN_IDENTITY = Apple Development

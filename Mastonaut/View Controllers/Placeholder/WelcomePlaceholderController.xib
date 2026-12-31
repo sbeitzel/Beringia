@@ -27,7 +27,7 @@
                 </imageView>
                 <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="hCK-6A-2ZD">
                     <rect key="frame" x="50" y="181" width="221" height="32"/>
-                    <textFieldCell key="cell" lineBreakMode="clipping" title="Welcome to Mastonaut!" id="vm6-1n-geT">
+                    <textFieldCell key="cell" lineBreakMode="clipping" title="Welcome to Beringia!" id="vm6-1n-geT">
                         <font key="font" size="21" name="Charter-Roman"/>
                         <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
                         <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>

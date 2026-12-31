@@ -158,7 +158,7 @@ class TimelinesWindowController: NSWindowController, UserPopUpButtonDisplaying, 
                 accountObservations.removeAll()
                 sidebarSubcontroller.uninstallSidebar()
                 installPlaceholder()
-                window?.title = 🔠("Mastonaut — No Account Selected")
+                window?.title = 🔠("Beringia — No Account Selected")
             }
 
             searchSegmentedControl.isHidden = !hasUser

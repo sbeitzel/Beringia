@@ -628,6 +628,21 @@ extension AppDelegate
 		}
 	}
 
+	@IBAction func openWebsite(_ sender: Any?)
+	{
+		NSWorkspace.shared.open(AppLinks.homepage)
+	}
+
+	@IBAction func openIssues(_ sender: Any?)
+	{
+		NSWorkspace.shared.open(AppLinks.issues)
+	}
+
+	@IBAction func openSupport(_ sender: Any?)
+	{
+		NSWorkspace.shared.open(AppLinks.support)
+	}
+
 	@IBAction func orderFrontAboutPanel(_ sender: Any?)
 	{
 		aboutWindowController.showWindow(sender)

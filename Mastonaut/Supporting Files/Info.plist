@@ -28,7 +28,7 @@
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>CFBundleURLName</key>
-			<string>Mastonaut OAuth2 Callback</string>
+			<string>Beringia OAuth2 Callback</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>$(AUTH_URL_SCHEME)</string>
@@ -51,7 +51,7 @@
 		<true/>
 	</dict>
 	<key>NSHumanReadableCopyright</key>
-	<string>© 2022 GitHub contributors</string>
+	<string>© 2022–2026 GitHub contributors · GPLv3</string>
 	<key>NSMainNibFile</key>
 	<string>MainMenu</string>
 	<key>NSPrincipalClass</key>

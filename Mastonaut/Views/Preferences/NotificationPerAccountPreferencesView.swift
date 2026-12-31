@@ -45,7 +45,7 @@ struct NotificationPerAccountPreferencesView: View {
 						.scaledToFit()
 						.padding(.horizontal, -8)
 						
-						Text("Selecting 'When this account is active' will cause Mastonaut to only show notifications if you have at least one open window where this account is selected.")
+						Text("Selecting 'When this account is active' will cause Beringia to only show notifications if you have at least one open window where this account is selected.")
 							.font(.system(size: 11))
 							.foregroundColor(.secondary)
 							.padding(.top, 1)

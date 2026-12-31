@@ -61,7 +61,7 @@ public class AppRegistrationAgent
 	}
 
 	private func redirectUri(for baseDomain: String) -> String {
-		let urlScheme = Bundle.main.object(forInfoDictionaryKey: "MastonautAuthURLScheme") as? String ?? "mastonaut-auth"
+		let urlScheme = Bundle.main.object(forInfoDictionaryKey: "MastonautAuthURLScheme") as? String ?? "beringia-auth"
 		return "\(urlScheme)://oauth/grant/\(baseDomain)/code/"
 	}
 
@@ -70,10 +70,10 @@ public class AppRegistrationAgent
 	{
 		let client = Client(baseURL: "https://" + baseDomain)
 
-		client.run(Clients.register(clientName: "Mastonaut",
+		client.run(Clients.register(clientName: "Beringia",
 									redirectURI: redirectUri(for: baseDomain),
 									scopes: [.read, .write, .push, .follow],
-									website: "https://www.mastonaut.app"))
+									website: AppLinks.homepage.absoluteString))
 		{
 			result in
 
@@ -114,13 +114,6 @@ private extension KeychainController
 		do
 		{
 			let registration: InstanceRegistration? = try query(account: instanceBaseUrl)
-
-			if registration?.client.redirectURI.contains("https://www.mastonaut.app") == true
-			{
-				// This is a bad registration which won't work anymore. It should be deleted.
-				try delete(instanceBaseUrl)
-				return nil
-			}
 
 			return registration?.client
 		}

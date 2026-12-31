@@ -17,7 +17,7 @@
   GNU General Public License for more details.
 */
 
-"Mastonaut — No Account Selected" = "Mastonaut — No Account Selected";
+"Beringia — No Account Selected" = "Beringia — No Account Selected";
 "Failed authorization from “%@”: Could not login." = "Failed authorization from “%@”: Could not login.";
 "Failed authorization from “%@”: Could not fetch user." = "Failed authorization from “%@”: Could not fetch user.";
 "Boost this toot" = "Boost this toot";
@@ -64,7 +64,7 @@
 "This toot will only be sent to the mentioned users." = "This toot will only be sent to the mentioned users.";
 "Content Hidden: Click warning button :warning_button: below to toggle display." = "Content Hidden: Click warning button :warning_button: below to toggle display.";
 "Media Hidden: Click visibility button below to toggle display." = "Media Hidden: Click visibility button below to toggle display.";
-"Removing this account will cause its credentials to be deleted. In order to use this account with Mastonaut in the future you will have to login once again. Do you wish to proceed?" = "Removing this account will cause its credentials to be deleted. In order to use this account with Mastonaut in the future you will have to login once again. Do you wish to proceed?";
+"Removing this account will cause its credentials to be deleted. In order to use this account with Beringia in the future you will have to login once again. Do you wish to proceed?" = "Removing this account will cause its credentials to be deleted. In order to use this account with Beringia in the future you will have to login once again. Do you wish to proceed?";
 "Attention" = "Attention";
 "Proceed" = "Proceed";
 "Upload" = "Upload";
@@ -161,7 +161,7 @@
 
 "error.network" = "Network Error: %@";
 "error.migration.title" = "There was a problem migrating accounts";
-"error.migration.message" = "Unfortunately Mastonaut was not able to migrate all your logged-in accounts to the latest storage model. This means you will not be able to use these accounts until you re-authorize them again. Please go to Account Settings to proceed.\n\nAccounts affected:\n%@\n\n";
+"error.migration.message" = "Unfortunately Beringia was not able to migrate all your logged-in accounts to the latest storage model. This means you will not be able to use these accounts until you re-authorize them again. Please go to Account Settings to proceed.\n\nAccounts affected:\n%@\n\n";
 "error.migration.button.accountsettings" = "Account Settings";
 "error.migration.button.moreinfo" = "More Information";
 
@@ -183,3 +183,6 @@
 "authorization.unknown" = "Unknown authorization";
 
 "account.notFound" = "No accounts matching %@ found.";
+
+"instance.sign-up.open" = "Open";
+"instance.sign-up.approval" = "Review";

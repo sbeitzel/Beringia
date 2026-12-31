@@ -10,7 +10,7 @@
         <scene sceneID="8E9-fA-2g2">
             <objects>
                 <windowController id="1kO-JB-WGR" customClass="TimelinesWindowController" customModule="Mastonaut" customModuleProvider="target" sceneMemberID="viewController">
-                    <window key="window" identifier="Timelines" title="Mastonaut — No Account Selected" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" animationBehavior="documentWindow" frameAutosaveName="" tabbingMode="disallowed" titleVisibility="hidden" id="yb1-gA-2HP" customClass="ToolbarWindow" customModule="Mastonaut" customModuleProvider="target">
+                    <window key="window" identifier="Timelines" title="Beringia — No Account Selected" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" animationBehavior="documentWindow" frameAutosaveName="" tabbingMode="disallowed" titleVisibility="hidden" id="yb1-gA-2HP" customClass="ToolbarWindow" customModule="Mastonaut" customModuleProvider="target">
                         <windowStyleMask key="styleMask" titled="YES" closable="YES" miniaturizable="YES" resizable="YES"/>
                         <windowCollectionBehavior key="collectionBehavior" participatesInCycle="YES" fullScreenPrimary="YES"/>
                         <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>

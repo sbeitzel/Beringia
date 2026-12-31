@@ -153,7 +153,7 @@ class InstancePickerWindowController: NSWindowController, NSWindowDelegate
 				{
 					DispatchQueue.main.async {
 						let blockedDomains = AuthController.blockedDomains
-						self?.directory = instances.filter({ blockedDomains.contains($0.name) == false })
+						self?.directory = instances.filter({ blockedDomains.contains($0.domain) == false })
 					}
 				}
 				else
@@ -329,7 +329,7 @@ extension InstancePickerWindowController: NSTableViewDataSource, NSTableViewDele
 
 		guard selectedRow >= 0, let instance = directory?[selectedRow] else { return }
 
-		currentInstanceDomain = instance.name
+		currentInstanceDomain = instance.domain
 	}
 }
 

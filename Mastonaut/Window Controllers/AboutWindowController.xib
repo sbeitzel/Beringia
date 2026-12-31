@@ -34,7 +34,7 @@
                     </imageView>
                     <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" verticalCompressionResistancePriority="751" translatesAutoresizingMaskIntoConstraints="NO" id="YT6-si-7jZ">
                         <rect key="frame" x="166" y="144" width="171" height="44"/>
-                        <textFieldCell key="cell" lineBreakMode="clipping" title="Mastonaut" id="HO6-pm-UKq">
+                        <textFieldCell key="cell" lineBreakMode="clipping" title="Beringia" id="HO6-pm-UKq">
                             <font key="font" size="36" name="Charter-Roman"/>
                             <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
                             <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
@@ -43,7 +43,7 @@
                     <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" verticalCompressionResistancePriority="753" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ndk-SZ-18G">
                         <rect key="frame" x="166" y="76" width="260" height="14"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                        <textFieldCell key="cell" lineBreakMode="clipping" title="© 2019-2021 Bruno Philipe - All Rights Reserved" id="fkg-TA-U2f">
+                        <textFieldCell key="cell" lineBreakMode="clipping" title="Based on Mastonaut © 2019-2021 Bruno Philipe" id="fkg-TA-U2f">
                             <font key="font" metaFont="smallSystem"/>
                             <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
                             <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
@@ -68,7 +68,7 @@
                     <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="aKU-Xh-n5s">
                         <rect key="frame" x="161" y="4" width="125" height="32"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                        <buttonCell key="cell" type="push" title="Old Homepage" bezelStyle="rounded" alignment="center" lineBreakMode="truncatingTail" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="6xr-0o-9nF">
+                        <buttonCell key="cell" type="push" title="Homepage" bezelStyle="rounded" alignment="center" lineBreakMode="truncatingTail" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="6xr-0o-9nF">
                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                             <font key="font" metaFont="system"/>
                         </buttonCell>

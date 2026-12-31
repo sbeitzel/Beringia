@@ -21,7 +21,7 @@ import Foundation
 
 struct DirectoryService
 {
-	private let directoryUrl = URL(string: "https://mastonaut.app/instances/cached_fetch.php")!
+	private let directoryUrl = URL(string: "https://api.joinmastodon.org/servers")!
 	private let urlSession: URLSession
 
 	init(urlSession: URLSession)
@@ -49,7 +49,7 @@ struct DirectoryService
 					let jsonDecoder = JSONDecoder()
 					jsonDecoder.keyDecodingStrategy = .convertFromSnakeCase
 
-					completion(.success(try jsonDecoder.decode(InstancesPayload.self, from: data).instances))
+					completion(.success(try jsonDecoder.decode([Instance].self, from: data)))
 				}
 				catch let error as DecodingError
 				{
@@ -69,22 +69,15 @@ struct DirectoryService
 		task.resume()
 	}
 
-	class Instance: NSObject, Codable
+	/// A server as listed by joinmastodon.org.
+	struct Instance: Decodable
 	{
-		let id: String
-		let name: String
-		let uptime: Double
-		let version: String?
-		let users: String
-		let statuses: String
-		let info: Info
-
-		struct Info: Codable
-		{
-			let shortDescription: String
-			let prohibitedContent: [String]
-			let categories: [String]
-		}
+		let domain: String
+		let version: String
+		let description: String
+		let totalUsers: Int
+		let lastWeekUsers: Int
+		let approvalRequired: Bool
 	}
 
 	enum FetchError: LocalizedError
@@ -94,10 +87,5 @@ struct DirectoryService
 		case badStatus(Int)
 		case unknownError
 		case emptyResponse
-	}
-
-	private struct InstancesPayload: Codable
-	{
-		let instances: [Instance]
 	}
 }

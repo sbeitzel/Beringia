@@ -1,7 +1,7 @@
 ---
 layout: title-page
-title: Mastonaut Help
-apple_title: Mastonaut Help
+title: Beringia Help
+apple_title: Beringia Help
 anchor: title-page
 menu_exclude: true
 robots: anchors

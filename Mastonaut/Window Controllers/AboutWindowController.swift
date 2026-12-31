@@ -52,12 +52,12 @@ class AboutWindowController: NSWindowController
 
 	@IBAction func openHomepage(_ sender: Any?)
 	{
-		NSWorkspace.shared.open(URL(string: "https://mastonaut.app")!)
+		NSWorkspace.shared.open(AppLinks.homepage)
 	}
 
 	@IBAction func openPrivacyPolicy(_ sender: Any?)
 	{
-		NSWorkspace.shared.open(URL(string: "https://mastonaut.app/privacy")!)
+		NSWorkspace.shared.open(AppLinks.privacyPolicy)
 	}
 
 	@IBAction func orderFrontAcknowledgementsWindow(_ sender: Any?)

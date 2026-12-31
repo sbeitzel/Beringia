@@ -6,8 +6,8 @@ options:
 
 settingGroups:
   versioning:
-    MARKETING_VERSION: "1.3.9"
-    CURRENT_PROJECT_VERSION: "135"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
 
 configFiles:
   Debug: userspecific.xcconfig
@@ -46,8 +46,11 @@ targets:
   Mastonaut:
     type: application
     platform: macOS
+    productName: Beringia
     settings:
       base:
+        PRODUCT_NAME: "Beringia"
+        PRODUCT_MODULE_NAME: "Mastonaut" # referenced by XIBs and tests
         CODE_SIGN_ENTITLEMENTS: "Mastonaut/Supporting Files/Mastonaut.entitlements"
         ENABLE_HARDENED_RUNTIME: true
         INFOPLIST_FILE: "Mastonaut/Supporting Files/Info.plist"
@@ -60,13 +63,13 @@ targets:
       configs:
         Debug:
           APP_ICON_NAME: "MastonautDebug"
-          AUTH_URL_SCHEME: "mastonaut-auth-debug"
+          AUTH_URL_SCHEME: "beringia-auth-debug"
         Mock:
           APP_ICON_NAME: "MastonautDebug"
-          AUTH_URL_SCHEME: "mastonaut-auth-debug"
+          AUTH_URL_SCHEME: "beringia-auth-debug"
         Release:
           APP_ICON_NAME: "Mastonaut"
-          AUTH_URL_SCHEME: "mastonaut-auth"
+          AUTH_URL_SCHEME: "beringia-auth"
     preBuildScripts:
       - script: |
           BUNDLE_VERSION=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' $SRCROOT/Mastonaut/Supporting\ Files/Info.plist)
@@ -133,6 +136,7 @@ targets:
     settings:
       base:
         INFOPLIST_FILE: "MastonautTests/Info.plist"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Beringia.app/Contents/MacOS/Beringia"
         OTHER_LDFLAGS: "" # prevent framework autolink (Xcode 15A240d)
         PRODUCT_BUNDLE_IDENTIFIER: "$(MASTONAUT_BUNDLE_ID_BASE).tests"
   CoreTootin:
@@ -177,7 +181,7 @@ targets:
         HPDBookCSIndexPath: "search.cshelpindex"
         HPDBookIconPath: "book-icon.png"
         HPDBookIndexPath: "search.helpindex"
-        HPDBookTitle: "$(PROJECT_NAME) Help"
+        HPDBookTitle: "Beringia Help"
         HPDBookType: "3"
     settings:
       base:

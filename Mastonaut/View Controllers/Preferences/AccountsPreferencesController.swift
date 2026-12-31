@@ -854,7 +854,7 @@ extension AccountsPreferencesController
 	{
 		guard let account = accounts?[bounded: tableView.selectedRow], let window = view.window else { return }
 
-		let alert = NSAlert(style: .warning, title: 🔠("Attention"), message: 🔠("Removing this account will cause its credentials to be deleted. In order to use this account with Mastonaut in the future you will have to log in once again. Do you wish to proceed?"))
+		let alert = NSAlert(style: .warning, title: 🔠("Attention"), message: 🔠("Removing this account will cause its credentials to be deleted. In order to use this account with Beringia in the future you will have to log in once again. Do you wish to proceed?"))
 
 		alert.addButton(withTitle: 🔠("Remove Account"))
 		alert.addButton(withTitle: 🔠("Cancel"))

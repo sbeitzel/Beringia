@@ -12,10 +12,10 @@ group: Column Modes
 - **Favorites** (someone favoriting a status of yours)
 - **Poll results**: final results of a poll you've voted in
 
-These notifications also integrate with macOS's Notifications system, while Mastonaut is running.
+These notifications also integrate with macOS's Notifications system, while Beringia is running.
 
 You may find that these notifications get too busy or annoying. You can:
 
 - temporarily set macOS on a Focus mode (such as Do Not Disturb), such as by <kbd>⌥</kbd>-clicking the clock in the menu bar;
-- in System Settings, Notifications, configure Mastonaut's notifications (for example, you can disable alert sounds there);
-- in Mastonaut itself, configure notifications in Preferences, Notifications. This also allows you to fine-tune _which_ types you wish to receive.
+- in System Settings, Notifications, configure Beringia's notifications (for example, you can disable alert sounds there);
+- in Beringia itself, configure notifications in Preferences, Notifications. This also allows you to fine-tune _which_ types you wish to receive.

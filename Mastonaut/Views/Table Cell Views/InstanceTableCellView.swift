@@ -17,60 +17,26 @@
 //  GNU General Public License for more details.
 //
 
-import Foundation
+import Cocoa
+import CoreTootin
 
 class InstanceTableCellView: NSTableCellView
 {
 	@IBOutlet private unowned var nameLabel: NSTextField!
 	@IBOutlet private unowned var descriptionLabel: NSTextField!
 
-	@IBOutlet private unowned var statusCountLabel: NSTextField!
+	@IBOutlet private unowned var activeUserCountLabel: NSTextField!
 	@IBOutlet private unowned var userCountLabel: NSTextField!
 	@IBOutlet private unowned var versionLabel: NSTextField!
-	@IBOutlet private unowned var uptimeLabel: NSTextField!
-
-	@IBOutlet private unowned var safeForWorkFlagView: NSView!
-	@IBOutlet private unowned var adultContentFlagView: NSView!
+	@IBOutlet private unowned var signUpLabel: NSTextField!
 
 	func set(instance: DirectoryService.Instance)
 	{
-		nameLabel.stringValue = instance.name
-		descriptionLabel.stringValue = instance.info.shortDescription
-		versionLabel.stringValue = instance.version ?? "––"
-		uptimeLabel.stringValue = "\(Int(instance.uptime * 100))%"
-
-		if let integerCount = Int(instance.statuses)
-		{
-			statusCountLabel.integerValue = integerCount
-		}
-		else
-		{
-			statusCountLabel.stringValue = instance.statuses
-		}
-
-		if let integerCount = Int(instance.users)
-		{
-			userCountLabel.integerValue = integerCount
-		}
-		else
-		{
-			userCountLabel.stringValue = instance.users
-		}
-
-		safeForWorkFlagView.isHidden = !instance.isSafeForWork
-		adultContentFlagView.isHidden = !instance.isAdultCommunity
-	}
-}
-
-private extension DirectoryService.Instance
-{
-	var isSafeForWork: Bool
-	{
-		return info.prohibitedContent.contains("pornography_all") && info.prohibitedContent.contains("nudity_all")
-	}
-
-	var isAdultCommunity: Bool
-	{
-		return info.categories.contains("adult")
+		nameLabel.stringValue = instance.domain
+		descriptionLabel.stringValue = instance.description.trimmingCharacters(in: .whitespacesAndNewlines)
+		versionLabel.stringValue = instance.version
+		userCountLabel.integerValue = instance.totalUsers
+		activeUserCountLabel.integerValue = instance.lastWeekUsers
+		signUpLabel.stringValue = instance.approvalRequired ? 🔠("instance.sign-up.approval") : 🔠("instance.sign-up.open")
 	}
 }
