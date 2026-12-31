@@ -67,3 +67,7 @@ userspecific.xcconfig
 Mastonaut.xcodeproj
 MastonautHelp/Info.plist
 CLAUDE.md
+
+# Release output and machine-specific release settings
+/dist/
+/release.config

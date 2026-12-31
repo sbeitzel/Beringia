@@ -53,6 +53,8 @@ targets:
     settings:
       base:
         PRODUCT_NAME: "Beringia"
+        SPARKLE_FEED_URL: "https://www.coprosperitysphere.com/dist/Beringia/appcast.xml"
+        SPARKLE_PUBLIC_KEY: "qP0HFrtN7OyOP8HvXGOcHr/YfFCqtX7kbU0CJgg3H5o="
         PRODUCT_MODULE_NAME: "Mastonaut" # referenced by XIBs and tests
         CODE_SIGN_ENTITLEMENTS: "Mastonaut/Supporting Files/Mastonaut.entitlements"
         ENABLE_HARDENED_RUNTIME: true

@@ -1,0 +1,8 @@
+# Copy to release.config (git-ignored) and adjust. These are names and paths, not secrets.
+
+# notarytool keychain profile, created with: xcrun notarytool store-credentials Beringia
+NOTARY_PROFILE=Beringia
+# 1Password reference to the Sparkle private key
+SPARKLE_KEY_REF=op://Personal/Beringia Sparkle private key/text
+# Local copy of the website's /dist/Beringia/ directory. Keep old DMGs here: deltas are made from them.
+UPDATES_DIR=~/path/to/dist/Beringia
