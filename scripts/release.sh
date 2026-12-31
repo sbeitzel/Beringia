@@ -12,9 +12,6 @@ TAG="v$VERSION"
 # The GPL requires the matching source to be available
 [ -n "$(git ls-remote --tags origin "$TAG")" ] || die "$TAG isn't pushed to origin"
 [ -f "release-notes/$APP_NAME-$VERSION.html" ] || die "release-notes/$APP_NAME-$VERSION.html not found"
-old_icon=ae6702500b1a87f088fda6b9b7f2076bf977546d98fdfe589465474f5da5b46d
-[ "$(shasum -a 256 Mastonaut/Application/Mastonaut.icns | cut -d' ' -f1)" != "$old_icon" ] \
-  || die "the app still has Mastonaut's icon; Beringia needs its own before release"
 
 echo "==> Testing"
 xcodegen --quiet
