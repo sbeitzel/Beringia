@@ -14,9 +14,8 @@ TAG="v$VERSION"
 [ -f "release-notes/$APP_NAME-$VERSION.html" ] || die "release-notes/$APP_NAME-$VERSION.html not found"
 
 echo "==> Testing"
-xcodegen --quiet
-mkdir -p "$DIST"
-xcodebuild -project Mastonaut.xcodeproj -scheme Mastonaut -destination 'platform=macOS,arch=arm64' test > "$DIST/test.log" 2>&1 \
+generate_project
+xcodebuild -workspace Mastonaut.xcworkspace -scheme Mastonaut -destination 'platform=macOS,arch=arm64' test > "$DIST/test.log" 2>&1 \
   || die "tests failed; see $DIST/test.log"
 
 scripts/build-release.sh

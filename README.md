@@ -32,7 +32,8 @@ still named Mastonaut.
 
 ### Setup
 
-- You need [XcodeGen](https://github.com/yonaskolb/XcodeGen). If you have HomeBrew, just run `brew install xcodegen`.
+- You need [Tuist](https://tuist.dev). The version is pinned in `mise.toml`: install [mise](https://mise.jdx.dev)
+(`brew install mise`), then run `mise trust` and `mise install` in the repo root.
 
 - Copy the file `userspecific.template.xcconfig` to `userspecific.xcconfig`,
 and open that file.
@@ -43,7 +44,8 @@ your Apple ID.
 - Enter your Team ID instead of the `xxxxxxxxxx` next to `DEVELOPMENT_TEAM` (It
 looks something like `74J34U3R6X`).
 
-- In the repo root, run `xcodegen`, then open `Mastonaut.xcodeproj`.
+- In the repo root, run `tuist install` to fetch the packages, then
+`tuist generate`, which opens `Mastonaut.xcworkspace` in Xcode.
 
 - **Do not check in your changes to `userspecific.xcconfig`!**
 
@@ -85,10 +87,11 @@ you don't have a lurking change in your checkout.
 
 ### Project Structure
 
-The project you'll be working with is `Mastonaut.xcodeproj`. Keep in
+The project you'll be working with is `Mastonaut.xcworkspace`. Keep in
 mind this is effectively read-only: to preserve changes (other than, say,
 adding files, which works through wildcards), you need to edit the
-`project.yml` instead.
+`Project.swift` instead, or `Tuist/Package.swift` for packages, and run
+`tuist generate` again.
 
 The main application is **Mastonaut**.
 

@@ -12,7 +12,7 @@ if ! xcrun stapler validate -q "$DMG" >/dev/null 2>&1; then
 fi
 NOTES="$REPO_ROOT/release-notes/$APP_NAME-$VERSION.html"
 [ -f "$NOTES" ] || [ "$REHEARSAL" = 1 ] || die "release notes not found: $NOTES"
-GEN="$DIST/DerivedData/SourcePackages/artifacts/sparkle/Sparkle/bin/generate_appcast"
+GEN="$REPO_ROOT/Tuist/.build/artifacts/sparkle/Sparkle/bin/generate_appcast"
 [ -x "$GEN" ] || die "generate_appcast not found; run build-release.sh first"
 FEED="$(plutil -extract SUFeedURL raw -o - "$APP/Contents/Info.plist")"
 PREFIX="${FEED%/*}/"

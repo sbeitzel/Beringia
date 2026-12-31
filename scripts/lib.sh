@@ -27,7 +27,15 @@ if [ -f "$REPO_ROOT/release.config" ]; then
 fi
 UPDATES_DIR="${UPDATES_DIR:-}"; UPDATES_DIR="${UPDATES_DIR/#\~/$HOME}"
 
-project_setting() { sed -n "s/^    $1: \"\(.*\)\"\$/\1/p" "$REPO_ROOT/project.yml" | head -1; }
+project_setting() { sed -n "s/^    \"$1\": \"\(.*\)\",\$/\1/p" "$REPO_ROOT/Project.swift" | head -1; }
+
+# Resolves the packages and generates Mastonaut.xcworkspace.
+generate_project() {
+  command -v tuist >/dev/null || die "tuist not found (run 'mise install')"
+  mkdir -p "$DIST"
+  ( cd "$REPO_ROOT" && tuist install && tuist generate --no-open ) > "$DIST/generate.log" 2>&1 \
+    || die "tuist failed; see $DIST/generate.log"
+}
 
 if [ "$REHEARSAL" != 1 ]; then
   for v in VERSION BUILD FEED_URL PUBLIC_KEY ED_KEY_FILE; do

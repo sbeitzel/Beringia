@@ -2,7 +2,6 @@
 # Archives the Release build and exports it signed with Developer ID, to dist/export/Beringia.app.
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
-command -v xcodegen >/dev/null || die "xcodegen not found (brew install xcodegen)"
 [ -f /opt/homebrew/opt/chruby/share/chruby/chruby.sh ] || die "chruby not found; the help book needs it (brew install chruby)"
 [ -d "$HOME/.rubies/ruby-3.1.3" ] || [ -d /opt/rubies/ruby-3.1.3 ] || die "ruby-3.1.3 not found; the help book needs it"
 security find-identity -v -p codesigning | grep -q "Developer ID Application: .*($TEAM_ID)" \
@@ -16,8 +15,8 @@ settings=(MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD")
 [ -z "${PUBLIC_KEY:-}" ] || settings+=(SPARKLE_PUBLIC_KEY="$PUBLIC_KEY")
 
 echo "==> Building $APP_NAME $VERSION ($BUILD)"
-( cd "$REPO_ROOT" && xcodegen --quiet )
-xcodebuild -project "$REPO_ROOT/Mastonaut.xcodeproj" -scheme "Mastonaut Release" -configuration Release \
+generate_project
+xcodebuild -workspace "$REPO_ROOT/Mastonaut.xcworkspace" -scheme "Mastonaut Release" -configuration Release \
   -destination "generic/platform=macOS" -derivedDataPath "$DIST/DerivedData" -archivePath "$ARCHIVE" \
   -allowProvisioningUpdates archive "${settings[@]}" > "$DIST/archive.log" 2>&1 \
   || { grep -E 'error:' "$DIST/archive.log" | sort -u | head -20 >&2; die "archive failed; see $DIST/archive.log"; }
