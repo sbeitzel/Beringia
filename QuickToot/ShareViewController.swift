@@ -19,9 +19,8 @@
 
 import Cocoa
 import CoreTootin
-import Logging
-import LoggingOSLog
 import MastodonKit
+import os
 
 class ShareViewController: NSViewController, UserPopUpButtonDisplaying
 {
@@ -239,8 +238,6 @@ class ShareViewController: NSViewController, UserPopUpButtonDisplaying
 		// we'll get here each time the share sheet is opened
 		if logger == nil
 		{
-			LoggingSystem.bootstrap(LoggingOSLog.init)
-
 			logger = Logger(subsystemType: self)
 		}
 
@@ -293,21 +290,21 @@ class ShareViewController: NSViewController, UserPopUpButtonDisplaying
 		{
 			if attachment.hasItemConformingToTypeIdentifier(kUTTypeURL as String)
 			{
-				logger.debug2("attachment has URL")
+				logger.debug("attachment has URL")
 
 				dispatchGroup.enter()
 				loadURL(from: attachment) { dispatchGroup.leave() }
 			}
 			else if attachment.hasItemConformingToTypeIdentifier(kUTTypeImage as String)
 			{
-				logger.debug2("attachment has image")
+				logger.debug("attachment has image")
 
 				dispatchGroup.enter()
 				loadImage(from: attachment) { dispatchGroup.leave() }
 			}
 			else if attachment.hasItemConformingToTypeIdentifier(kUTTypePlainText as String)
 			{
-				logger.debug2("attachment has plain text")
+				logger.debug("attachment has plain text")
 
 				dispatchGroup.enter()
 				loadString(from: attachment) { dispatchGroup.leave() }

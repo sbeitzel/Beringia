@@ -8,8 +8,8 @@
 
 import Cocoa
 import CoreTootin
-import Logging
 import MastodonKit
+import os
 
 class EditHistoryViewController: NSViewController, BaseColumnViewController, SidebarPresentable,
     NSTableViewDataSource, NSTableViewDelegate

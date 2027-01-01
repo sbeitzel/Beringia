@@ -7,7 +7,7 @@
 //
 
 import Foundation
-import Logging
+import os
 
 public extension Logger {
     /// Construct a `Logger` given an object from a type that will serve
@@ -24,17 +24,8 @@ public extension Logger {
 
         let bundleIdentifier = Bundle(for: subsystemType).bundleIdentifier!
 
-        let label = "\(bundleIdentifier).\(String(describing: subsystemType))"
+        let subsystem = "\(bundleIdentifier).\(String(describing: subsystemType))"
 
-        self.init(label: label)
-    }
-
-    /// Hack until https://github.com/chrisaljoudi/swift-log-oslog/issues/13 is resolved.
-    func debug2(_ message: @autoclosure () -> Logger.Message,
-                metadata: @autoclosure () -> Logger.Metadata? = nil,
-                source: @autoclosure () -> String? = nil,
-                file: String = #fileID, function: String = #function, line: UInt = #line)
-    {
-        self.log(level: .info, message(), metadata: metadata(), source: source(), file: file, function: function, line: line)
+        self.init(subsystem: subsystem, category: "")
     }
 }

@@ -19,25 +19,25 @@
 
 import CoreTootin
 import Foundation
-import Logging
 import MastodonKit
+import os
 
 struct MastodonURLResolver {
 	static func resolve(using client: ClientType?, url: URL, knownTags: [Tag]?, source windowController: TimelinesWindowController?) async
 	{
-		let logger = Logger(label: "MastodonURLResolver")
+		let logger = Logger(subsystem: "\(Bundle.main.bundleIdentifier!).MastodonURLResolver", category: "")
 
 		if let mode = getSidebarModeFromAnnotations(url: url, knownTags: knownTags), let windowController = windowController
 		{
-			logger.info("Resolved \(url); will show in sidebar with mode \(mode)")
+			logger.info("Resolved \(url, privacy: .private); will show in sidebar with mode \(mode.rawValue, privacy: .private)")
 			await windowController.presentInSidebar(mode)
 		}
 		else if let client, let status = try? await fetchStatusFromUrl(using: client, url: url) {
-			logger.info("Resolved \(url); fetched as status as \(status)")
+			logger.info("Resolved \(url, privacy: .private); fetched as status")
 			await windowController?.presentInSidebar(SidebarMode.status(uri: url.absoluteString, status: status))
 		}
 		else {
-			logger.info("Resolved \(url); will open in OS default app")
+			logger.info("Resolved \(url, privacy: .private); will open in OS default app")
 			NSWorkspace.shared.open(url)
 		}
 	}

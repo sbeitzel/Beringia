@@ -19,8 +19,8 @@
 
 import Cocoa
 import CoreTootin
-import Logging
 import MastodonKit
+import os
 import PullRefreshableScrollView
 
 class TimelinesWindowController: NSWindowController, UserPopUpButtonDisplaying, ToolbarWindowController {
@@ -657,7 +657,7 @@ class TimelinesWindowController: NSWindowController, UserPopUpButtonDisplaying, 
     {
         let followedLists = currentAccount?.followedLists
 
-        logger.debug2("Building columns popup menu. Followed lists: \(followedLists?.count ?? 0)")
+        logger.debug("Building columns popup menu. Followed lists: \(followedLists?.count ?? 0)")
 
         var menuItemSection = 0
 
@@ -760,7 +760,7 @@ class TimelinesWindowController: NSWindowController, UserPopUpButtonDisplaying, 
 
         let followedLists = currentAccount?.followedLists
 
-        logger.debug2("Building new column menu. Followed lists: \(followedLists?.count ?? 0)")
+        logger.debug("Building new column menu. Followed lists: \(followedLists?.count ?? 0)")
 
         var listItems: [NSMenuItem] = []
         var haveAtLeastOneList = false

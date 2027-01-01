@@ -1,5 +1,5 @@
 {
-  "originHash" : "d7e4e2d85251a3d583e1cd9273dca2039523604130629de5ee8c813509684fbe",
+  "originHash" : "b024daf6685431bc467d17d573a99c17dd36ae9f2159ded9ce767c21ab13c70b",
   "pins" : [
     {
       "identity" : "cocoalumberjack",
@@ -61,14 +61,6 @@
       "state" : {
         "revision" : "a8e21d20ba39cdcbd148faf0ea78c7c28206449c",
         "version" : "1.18.0"
-      }
-    },
-    {
-      "identity" : "swift-log-oslog",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/chrisaljoudi/swift-log-oslog.git",
-      "state" : {
-        "revision" : "1b2cb12c3ec2cdc171e1673a488dec1d40a69158"
       }
     }
   ],
