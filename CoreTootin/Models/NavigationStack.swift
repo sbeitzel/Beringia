@@ -47,8 +47,9 @@ public class NavigationStack<NavigationItem: RawRepresentable>: NSObject, NSCodi
 		}
 
 		self.currentItem = currentItem
-		self.backwardStack = Stack(backwardStackItems)
-		self.forwardStack = Stack(forwardStackItems)
+		// Saved data may contain items this version can't parse. Drop them here, since navigating to one is fatal.
+		self.backwardStack = Stack(backwardStackItems.filter { NavigationItem(rawValue: $0) != nil })
+		self.forwardStack = Stack(forwardStackItems.filter { NavigationItem(rawValue: $0) != nil })
 	}
 
 	public func encode(with encoder: NSCoder)

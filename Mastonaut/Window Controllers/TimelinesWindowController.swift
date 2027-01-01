@@ -83,11 +83,10 @@ class TimelinesWindowController: NSWindowController, UserPopUpButtonDisplaying, 
 
     var currentInstance: Instance? {
         didSet {
-            if let sidebarMode = sidebarSubcontroller.navigationStack?.currentItem,
-               sidebarViewController == nil
+            if sidebarSubcontroller.navigationStack != nil, sidebarViewController == nil
             {
                 let oldStack = preservedWindowFrameStack
-                sidebarSubcontroller.installSidebar(mode: sidebarMode)
+                sidebarSubcontroller.installCurrentItemIfNeeded()
                 preservedWindowFrameStack = oldStack
             }
         }
