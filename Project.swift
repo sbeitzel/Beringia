@@ -98,8 +98,6 @@ let project = Project(
                 .target(name: "PullRefreshableScrollView"),
                 .target(name: "QuickToot"),
                 .external(name: "FontPicker"),
-                .external(name: "Logging"),
-                .external(name: "LoggingOSLog"),
                 .external(name: "Sdifft"),
                 .external(name: "Sparkle"),
                 .external(name: "SVGKit"),
@@ -139,8 +137,6 @@ let project = Project(
             dependencies: [
                 .target(name: "CoreTootin"),
                 .target(name: "MastodonKit"),
-                .external(name: "Logging"),
-                .external(name: "LoggingOSLog"),
             ],
             settings: .settings(
                 base: versioning.merging([
@@ -227,8 +223,6 @@ let project = Project(
             dependencies: [
                 .target(name: "MastodonKit"),
                 .external(name: "DSFSparkline"),
-                .external(name: "Logging"),
-                .external(name: "LoggingOSLog"),
             ],
             coreDataModels: [
                 .coreDataModel("CoreTootin/Supporting Files/Mastonaut.xcdatamodeld"),

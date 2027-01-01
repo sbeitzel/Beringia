@@ -17,7 +17,6 @@ tuist generate --no-open                  # run in the repo root
 
 `userspecific.xcconfig` is gitignored and must not be committed. `MASTONAUT_BUNDLE_ID_BASE` is a base (e.g. `com.example.beringia`); suffixes such as `.mac` are appended per target.
 
-- `Logging` and `LoggingOSLog` must stay dynamic frameworks (`productTypes` in `Tuist/Package.swift`), so the app, extension and CoreTootin share one logging system.
 - `MastonautHelp` is copied with a `copyFiles` action. As a normal target dependency, Tuist would embed it in PlugIns and break Help.
 - Every target with its own `settings` must pass `defaultSettings`; otherwise Tuist's defaults override the signing identity.
 

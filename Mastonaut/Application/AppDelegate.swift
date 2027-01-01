@@ -19,9 +19,8 @@
 
 import Cocoa
 import CoreTootin
-import Logging
-import LoggingOSLog
 import MastodonKit
+import os
 
 class AppDelegate: NSObject, NSApplicationDelegate
 {
@@ -114,10 +113,8 @@ class AppDelegate: NSObject, NSApplicationDelegate
 
 	func applicationDidFinishLaunching(_ notification: Foundation.Notification)
 	{
-		LoggingSystem.bootstrap(LoggingOSLog.init)
-
 		let logger = Logger(subsystemType: self)
-		logger.debug2("applicationDidFinishLaunching")
+		logger.debug("applicationDidFinishLaunching")
 
 		Preferences.addObserver(self, forKeyPath: "appearance")
 		updateAppearance()
