@@ -18,7 +18,6 @@
 //
 
 import Cocoa
-import SVGKit
 
 class WelcomePlaceholderController: NSViewController
 {
@@ -53,11 +52,11 @@ class WelcomePlaceholderController: NSViewController
 	{
 		guard
 			let tintColor = NSColor.safeControlTintColor.rgbHexString,
-			let tintedSource = svgSourceCode?.replacingOccurrences(of: "#A1B2C3", with: tintColor),
-			let svgImage = SVGKImage.make(fromSVGSourceCode: tintedSource)
+			let tintedSource = svgSourceCode?.replacing("#A1B2C3", with: tintColor),
+			let image = NSImage(data: Data(tintedSource.utf8))
 		else { return }
 
-		imageView.image = svgImage.nsImage
+		imageView.image = image
 	}
 
 	@IBAction private func createAccount(_ sender: Any?)

@@ -1,15 +1,6 @@
 {
-  "originHash" : "b024daf6685431bc467d17d573a99c17dd36ae9f2159ded9ce767c21ab13c70b",
+  "originHash" : "e2af9773700195483d5108f397c81da24ad1e3a5edd9acc2e60356304e2d05c6",
   "pins" : [
-    {
-      "identity" : "cocoalumberjack",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/CocoaLumberjack/CocoaLumberjack.git",
-      "state" : {
-        "revision" : "c5f2ed4d219866117e135cf648180dc7b66739d3",
-        "version" : "3.9.1"
-      }
-    },
     {
       "identity" : "dsfsparkline",
       "kind" : "remoteSourceControl",
@@ -43,24 +34,6 @@
       "state" : {
         "revision" : "436ee087635f9632a2337e3f8ad0d91a6daeff65",
         "version" : "2.11.2"
-      }
-    },
-    {
-      "identity" : "svgkit",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/SVGKit/SVGKit",
-      "state" : {
-        "revision" : "0e14a78b7d1e3a3b0d5920203802dbeb0ca49b37",
-        "version" : "3.0.2"
-      }
-    },
-    {
-      "identity" : "swift-log",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/apple/swift-log.git",
-      "state" : {
-        "revision" : "a8e21d20ba39cdcbd148faf0ea78c7c28206449c",
-        "version" : "1.18.0"
       }
     }
   ],
