@@ -20,7 +20,6 @@
 import Cocoa
 import CoreTootin
 import MastodonKit
-import Sdifft
 
 @IBDesignable
 class StatusTableCellView: MastonautTableCellView, StatusDisplaying, StatusInteractionPresenter

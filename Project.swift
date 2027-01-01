@@ -98,7 +98,6 @@ let project = Project(
                 .target(name: "PullRefreshableScrollView"),
                 .target(name: "QuickToot"),
                 .external(name: "FontPicker"),
-                .external(name: "Sdifft"),
                 .external(name: "Sparkle"),
                 .sdk(name: "AVKit", type: .framework),
             ],
