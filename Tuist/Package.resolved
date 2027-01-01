@@ -1,5 +1,5 @@
 {
-  "originHash" : "e2af9773700195483d5108f397c81da24ad1e3a5edd9acc2e60356304e2d05c6",
+  "originHash" : "bdff453fa253d198614bc2181c042bea7d0e4c19c6c4505720a80399152eda0b",
   "pins" : [
     {
       "identity" : "dsfsparkline",
@@ -16,15 +16,6 @@
       "location" : "https://github.com/sbeitzel/FontPicker.git",
       "state" : {
         "revision" : "c3d15a549a9436b406466cfa552540db95888ffe"
-      }
-    },
-    {
-      "identity" : "sdifft",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/wzxhahaha/Sdifft",
-      "state" : {
-        "revision" : "6c39e659b07c0530c67721e00de023afd57aea00",
-        "version" : "2.1.0"
       }
     },
     {

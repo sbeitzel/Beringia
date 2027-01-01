@@ -9,7 +9,6 @@
 import Cocoa
 import CoreTootin
 import MastodonKit
-import Sdifft
 
 class EditedStatusTableCellView: NSTableCellView {
     @IBOutlet private unowned var authorNameButton: NSButton!
@@ -54,21 +53,23 @@ class EditedStatusTableCellView: NSTableCellView {
             let previousContent = previousStatusEdit.attributedContent.string
             let content = statusEdit.attributedContent.string
 
-            statusLabel.attributedStringValue = NSAttributedString(source: previousContent,
-                                                                   target: content,
-                                                                   attributes: EditedStatusTableCellView._diffAttributes)
+            statusLabel.attributedStringValue = NSAttributedString(differencesFrom: previousContent,
+                                                                   to: content,
+                                                                   attributes: fontService().statusAttributes(),
+                                                                   insertedAttributes: Self.insertedAttributes,
+                                                                   deletedAttributes: Self.deletedAttributes)
         }
         else {
-            statusLabel.stringValue = statusEdit.attributedContent.string
+            statusLabel.attributedStringValue = NSAttributedString(string: statusEdit.attributedContent.string,
+                                                                   attributes: fontService().statusAttributes())
         }
     }
 
-    private static let _diffAttributes: DiffAttributes =
-        .init(
-            insert: [.backgroundColor: NSColor.green],
-            delete: [.backgroundColor: NSColor.red],
-            same: [.backgroundColor: NSColor.white]
-        )
+    // Translucent, so that the label color stays readable on top in both light and dark mode.
+    private static let insertedAttributes: [NSAttributedString.Key: Any] =
+        [.backgroundColor: NSColor.systemGreen.withAlphaComponent(0.35)]
+    private static let deletedAttributes: [NSAttributedString.Key: Any] =
+        [.backgroundColor: NSColor.systemRed.withAlphaComponent(0.35)]
 
     private func fontService() -> FontService {
         return FontService(font: MastonautPreferences.instance.statusFont)
