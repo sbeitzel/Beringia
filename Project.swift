@@ -70,6 +70,8 @@ let project = Project(
                         "Mastonaut/Supporting Files/*.sh",
                         "Mastonaut/Supporting Files/*.entitlements",
                         "Mastonaut/**/*.h",
+                        "Mastonaut/**/*.m",
+                        "Mastonaut/**/*.swift",
                     ]
                 ),
                 "CoreTootin/Supporting Files/CoreAssets.xcassets",
@@ -207,6 +209,8 @@ let project = Project(
                         "CoreTootin/Supporting Files/Info.plist",
                         "CoreTootin/Supporting Files/Mastonaut.xcdatamodeld/**",
                         "CoreTootin/**/*.h",
+                        "CoreTootin/**/*.m",
+                        "CoreTootin/**/*.swift",
                     ]
                 ),
             ],
