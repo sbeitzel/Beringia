@@ -10,15 +10,21 @@ import CoreTootin
 import SwiftUI
 
 struct StatusPrivacyPreferencesView: View {
-	@AppStorage("defaultStatusAudience") var defaultStatusAudience: MastonautPreferences.StatusAudience = .public
-	@AppStorage("defaultReplyAudience") var defaultReplyAudience: MastonautPreferences.StatusAudience = .unlisted
+	@State private var defaultStatusAudience: MastonautPreferences.StatusAudience
+	@State private var defaultReplyAudience: MastonautPreferences.StatusAudience
 
-	var preferences: MastonautPreferences?
+	private let preferences: MastonautPreferences
 
 	let columns = [
 		GridItem(.fixed(260), alignment: .trailing),
 		GridItem(.fixed(380), alignment: .leading),
 	]
+
+	init(preferences: MastonautPreferences) {
+		self.preferences = preferences
+		_defaultStatusAudience = State(initialValue: preferences.defaultStatusAudience)
+		_defaultReplyAudience = State(initialValue: preferences.defaultReplyAudience)
+	}
 
 	var body: some View {
 		LazyVGrid(columns: columns) {
@@ -63,12 +69,12 @@ struct StatusPrivacyPreferencesView: View {
 				.font(.subheadline)
 				.foregroundColor(.secondary)
 		}
-		// these seem to be needed to sync the changes back to MastonautPreferences https://stackoverflow.com/questions/71762758
-		.onChange(of: defaultStatusAudience) { newValue in
-			preferences?.defaultStatusAudience = newValue
+		// Write through the MastonautPreferences setters, not directly to UserDefaults: open composer windows observe them with KVO.
+		.onChange(of: defaultStatusAudience) { _, newValue in
+			preferences.defaultStatusAudience = newValue
 		}
-		.onChange(of: defaultReplyAudience) { newValue in
-			preferences?.defaultReplyAudience = newValue
+		.onChange(of: defaultReplyAudience) { _, newValue in
+			preferences.defaultReplyAudience = newValue
 		}
 		// AppKit layout hacks
 		.padding(.trailing, 15)
@@ -78,6 +84,6 @@ struct StatusPrivacyPreferencesView: View {
 
 struct StatusPrivacyPreferencesView_Previews: PreviewProvider {
 	static var previews: some View {
-		StatusPrivacyPreferencesView()
+		StatusPrivacyPreferencesView(preferences: .instance)
 	}
 }
