@@ -31,8 +31,9 @@ class EditHistoryViewController: NSViewController, BaseColumnViewController, Sid
         tableView.selectFirstVisibleRow()
     }
 
-    init(status: Status?, edits: [StatusEdit]?)
+    init(statusId: String, status: Status?, edits: [StatusEdit]?)
     {
+        self.statusId = statusId
         self.status = status
         self.statusHistory = edits?.reversed()
 
@@ -54,10 +55,13 @@ class EditHistoryViewController: NSViewController, BaseColumnViewController, Sid
 
     var sidebarModelValue: SidebarModel
     {
-        return SidebarMode.edits(status: status, edits: statusHistory)
+        return SidebarMode.edits(statusId: statusId, status: status, edits: statusHistory)
     }
 
     var client: MastodonKit.ClientType?
+    {
+        didSet { fetchIfNeeded() }
+    }
 
     var titleMode: SidebarTitleMode
     {
@@ -66,6 +70,9 @@ class EditHistoryViewController: NSViewController, BaseColumnViewController, Sid
 
     @IBOutlet var highlightDifferences: NSButton!
     @IBOutlet private(set) var tableView: NSTableView!
+
+    private let statusId: String
+    private var fetchTask: Task<Void, Never>?
 
     var status: Status?
     var statusHistory: [StatusEdit]? = []
@@ -83,6 +90,42 @@ class EditHistoryViewController: NSViewController, BaseColumnViewController, Sid
 
         tableView.register(NSNib(nibNamed: "EditedStatusTableCellView", bundle: .main),
                            forIdentifier: CellViewIdentifiers.editedStatus)
+    }
+
+    deinit
+    {
+        fetchTask?.cancel()
+    }
+
+    /// When restored from the navigation history, only the status ID is known.
+    private func fetchIfNeeded()
+    {
+        guard status == nil || statusHistory == nil, let client else { return }
+
+        fetchTask?.cancel()
+        fetchTask = Task
+        { @MainActor [weak self, statusId] in
+            do
+            {
+                let status = try await client.run(Statuses.status(id: statusId)).value
+                let edits = try await client.run(Statuses.history(id: statusId)).value
+
+                guard let self, !Task.isCancelled else { return }
+
+                self.status = status
+                self.statusHistory = edits.reversed()
+
+                if self.isViewLoaded
+                {
+                    self.tableView.reloadData()
+                }
+            }
+            catch
+            {
+                guard !Task.isCancelled else { return }
+                self?.logger?.error("Could not fetch edit history: \(error)")
+            }
+        }
     }
 
     // MARK: - Table View Data Source

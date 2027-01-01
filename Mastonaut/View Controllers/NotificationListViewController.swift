@@ -196,7 +196,7 @@ class NotificationListViewController: ListViewController<MastodonNotification>, 
 	func showFavoriteProfiles(status: Status){}
 	
 	func showStatusEdits(status: MastodonKit.Status, edits: [StatusEdit]) {
-		authorizedAccountProvider?.presentInSidebar(SidebarMode.edits(status: status, edits: edits))
+		authorizedAccountProvider?.presentInSidebar(SidebarMode.edits(statusId: status.id, status: status, edits: edits))
 	}
 	
 	func canDeleteOrEdit(status: Status) -> Bool

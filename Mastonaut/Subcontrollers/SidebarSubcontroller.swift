@@ -91,6 +91,15 @@ class SidebarSubcontroller
 		sidebarMode = mode
 	}
 
+	/// Shows the navigation stack's current item if no sidebar is installed yet, without changing the history.
+	/// A restored stack can arrive before the client and instance that are needed to show it.
+	func installCurrentItemIfNeeded()
+	{
+		guard sidebarMode == nil, let currentItem = navigationStack?.currentItem else { return }
+
+		sidebarMode = currentItem
+	}
+
 	func uninstallSidebar()
 	{
 		navigationStack = nil

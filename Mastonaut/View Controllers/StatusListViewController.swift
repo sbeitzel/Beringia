@@ -140,7 +140,8 @@ class StatusListViewController: ListViewController<Status>, StatusInteractionHan
 
 	func showStatusEdits(status: Status, edits: [StatusEdit])
 	{
-		let sidebarMode = SidebarMode.edits(status: status,
+		let sidebarMode = SidebarMode.edits(statusId: status.id,
+		                                    status: status,
 		                                    edits: edits)
 		authorizedAccountProvider?.presentInSidebar(sidebarMode)
 	}

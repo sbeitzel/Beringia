@@ -29,7 +29,7 @@ enum SidebarMode: RawRepresentable, SidebarModel, Equatable
 	case tag(String)
 	case status(uri: String, status: Status?)
 	case favorites
-	case edits(status: Status?, edits: [StatusEdit]?)
+	case edits(statusId: String, status: Status?, edits: [StatusEdit]?)
 
 	enum StatusInteractionKind: String
 	{
@@ -63,14 +63,14 @@ enum SidebarMode: RawRepresentable, SidebarModel, Equatable
 		case .favorites:
 			return "favorites"
 
-		case .edits(let status, _):
-			return "edits\n\(status?.id ?? "")"
+		case .edits(let statusId, _, _):
+			return "edits\n\(statusId)"
 
 		case .profilesForStatus(let statusId, let purpose):
 			return "profilesForStatus\n\(statusId)\n\(purpose)"
 
 		case .profilesForProfile(let profileId, let relationship):
-			return "profilesForProfile\n\(profileId))\n\(relationship)"
+			return "profilesForProfile\n\(profileId)\n\(relationship)"
 		}
 	}
 
@@ -99,7 +99,7 @@ enum SidebarMode: RawRepresentable, SidebarModel, Equatable
 			}
 			else if components.first == "edits"
 			{
-				self = .edits(status: nil, edits: nil)
+				self = .edits(statusId: String(components[1]), status: nil, edits: nil)
 			}
 			else
 			{
@@ -164,8 +164,8 @@ enum SidebarMode: RawRepresentable, SidebarModel, Equatable
 		case .favorites:
 			return FavoritesViewController()
 
-		case .edits(let status, let edits):
-			return EditHistoryViewController(status: status, edits: edits)
+		case .edits(let statusId, let status, let edits):
+			return EditHistoryViewController(statusId: statusId, status: status, edits: edits)
 
 		case .profilesForStatus(let statusUrl, let purpose):
 			return ProfilesSidebarViewController(statusUrl: statusUrl, purpose: purpose, client: client, instance: currentInstance, sidebarMode: self)
