@@ -82,16 +82,6 @@ let project = Project(
             ],
             headers: .headers(project: "Mastonaut/**"),
             entitlements: .file(path: "Mastonaut/Supporting Files/Mastonaut.entitlements"),
-            scripts: [
-                .pre(
-                    script: """
-                    echo "#define BUNDLE_VERSION \\"$MARKETING_VERSION\\"" > "$DERIVED_FILE_DIR/BundleVersions.h"
-                    """,
-                    name: "Generate Versions Header (Run Script)",
-                    inputPaths: ["$(SRCROOT)/Mastonaut/Supporting Files/Info.plist"],
-                    outputPaths: ["$(DERIVED_FILE_DIR)/BundleVersions.h"]
-                ),
-            ],
             dependencies: [
                 .target(name: "CoreTootin"),
                 .target(name: "MastodonKit"),

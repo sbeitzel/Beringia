@@ -1,10 +1,8 @@
 //
-//  ReceiptValidation.h
+//  main.m
 //  Mastonaut
 //
-//  Created by Bruno Philipe on 26.05.19.
 //  Mastonaut - Mastodon Client for Mac
-//  Copyright © 2019 Bruno Philipe.
 //
 //  This program is free software: you can redistribute it and/or modify
 //  it under the terms of the GNU General Public License as published by
@@ -17,4 +15,11 @@
 //  GNU General Public License for more details.
 //
 
-int OhOhTakeTheMoneyAndRun(int argc, char *argv[]);
+#import <AppKit/AppKit.h>
+
+int main(int argc, char *argv[])
+{
+	@autoreleasepool {
+		return NSApplicationMain(argc, (const char **)argv);
+	}
+}
