@@ -14,13 +14,14 @@ struct AppearancePreferencesView: View {
 	@State var automaticallyChecksForUpdates: Bool
 	var setAutomaticallyChecksForUpdates: (Bool) -> Void = { _ in }
 
+	// These match the constraints of the rows above this view in Preferences.storyboard.
 	let columns = [
-		GridItem(.fixed(260), alignment: .trailing),
-		GridItem(.fixed(380), alignment: .leading),
+		GridItem(.fixed(240), spacing: 12, alignment: .trailing),
+		GridItem(.fixed(378), alignment: .leading),
 	]
 	
     var body: some View {
-		LazyVGrid(columns: columns) {
+		LazyVGrid(columns: columns, spacing: 20) {
 			Text("Appearance:")
 			
 			Picker("", selection: $appearance) {
